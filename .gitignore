@@ -1,3 +1,4 @@
 build/*
 sonar
 example.mp3
+.cache/*
