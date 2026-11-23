@@ -1,0 +1,154 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/core/library.o",
+      "src/core/library.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/core/library.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/core/library.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/core/player.o",
+      "src/core/player.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/core/player.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/core/player.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/tui/playerWindow.o",
+      "src/tui/playerWindow.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/tui/playerWindow.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/tui/playerWindow.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/tui/equalizerWindow.o",
+      "src/tui/equalizerWindow.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/tui/equalizerWindow.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/tui/equalizerWindow.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/tui/libraryWindow.o",
+      "src/tui/libraryWindow.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/tui/libraryWindow.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/tui/libraryWindow.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/tui/tuiManager.o",
+      "src/tui/tuiManager.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/tui/tuiManager.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/tui/tuiManager.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/tui/statusBar.o",
+      "src/tui/statusBar.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/tui/statusBar.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/tui/statusBar.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-Iinclude",
+      "-Ibuild/generated",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-c",
+      "-o",
+      "build/src/main.o",
+      "src/main.cpp"
+    ],
+    "directory": "/home/nuggets10/Scripts/sonar",
+    "file": "/home/nuggets10/Scripts/sonar/src/main.cpp",
+    "output": "/home/nuggets10/Scripts/sonar/build/src/main.o"
+  }
+]
