@@ -2,8 +2,6 @@
 
 #include <ncurses.h>
 
-#include <iostream>
-
 #include "tui/equalizerWindow.hpp"
 #include "tui/libraryWindow.hpp"
 #include "tui/playerWindow.hpp"
