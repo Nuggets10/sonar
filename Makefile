@@ -22,7 +22,7 @@ DEPS := $(OBJS:.o=.d)
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -lncurses -o $@
+	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -lncursesw -o $@
 
 $(BUILD_DIR)/%.o: %.cpp $(VERSION_OUT)
 	@mkdir -p $(dir $@)

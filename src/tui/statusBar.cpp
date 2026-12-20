@@ -10,7 +10,7 @@ StatusBar::~StatusBar()
 void StatusBar::updateWindow()
 {
     wattron(win, COLOR_PAIR(4));
-    mvwprintw(win, 0, 0, "Up: w | Down: s | Left: a | Right: d | Select: e | Quit: q");
+    mvwprintw(win, 0, 0, "Up: w/↑ | Down: s/↓ | Left: a/← | Right: d/→ | Select: e | Quit: q");
 
     for (int i{0}; i < getmaxx(win) - 58; i++)
     {
