@@ -129,7 +129,7 @@ void togglePauseAudio()
     }
 }
 
-bool getAudioTime(float* current, float* total)
+bool getAudioTime(float *current, float *total)
 {
     if (!audioInitialized)
     {

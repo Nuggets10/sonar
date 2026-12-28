@@ -6,7 +6,7 @@
 void initPlayer(PlayerWindow& playerWindowRef);
 void uninitPlayer();
 bool playAudio(const std::string& filePath);
-bool getAudioTime(float* current, float* total);
+bool getAudioTime(float *current, float *total);
 void increaseVolume();
 void decreaseVolume();
 void togglePauseAudio();

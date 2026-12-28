@@ -10,9 +10,10 @@
 #include "tui/tuiManager.hpp"
 #include "version.hpp"
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
     setlocale(LC_ALL, "");
+
     if (argc >= 2)
     {
         bool v_flag{false};

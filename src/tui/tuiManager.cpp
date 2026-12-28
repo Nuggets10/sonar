@@ -61,17 +61,17 @@ void TuiManager::display()
             {
                 for (std::unique_ptr<TuiComponent> &component : components)
                 {
-                    if (auto * player = dynamic_cast<PlayerWindow * >(component.get()))
+                    if (PlayerWindow * player = dynamic_cast<PlayerWindow * >(component.get()))
                     {
                         player->isFocused = false;
                     }
 
-                    if (auto * library = dynamic_cast<LibraryWindow * >(component.get()))
+                    if (LibraryWindow * library = dynamic_cast<LibraryWindow * >(component.get()))
                     {
                         library->isFocused = true;
                     }
 
-                    if (auto * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
+                    if (EqualizerWindow * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
                     {
                         equalizer->isFocused = false;
                     }
@@ -83,17 +83,17 @@ void TuiManager::display()
                 {
                     for (std::unique_ptr<TuiComponent> &component : components)
                     {
-                        if (auto * player = dynamic_cast<PlayerWindow * >(component.get()))
+                        if (PlayerWindow * player = dynamic_cast<PlayerWindow * >(component.get()))
                         {
                             player->isFocused = true;
                         }
 
-                        if (auto * library = dynamic_cast<LibraryWindow * >(component.get()))
+                        if (LibraryWindow * library = dynamic_cast<LibraryWindow * >(component.get()))
                         {
                             library->isFocused = false;
                         }
 
-                        if (auto * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
+                        if (EqualizerWindow * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
                         {
                             equalizer->isFocused = false;
                         }
@@ -104,17 +104,17 @@ void TuiManager::display()
                     {
                         for (std::unique_ptr<TuiComponent> &component : components)
                         {
-                            if (auto * player = dynamic_cast<PlayerWindow * >(component.get()))
+                            if (PlayerWindow * player = dynamic_cast<PlayerWindow * >(component.get()))
                             {
                                 player->isFocused = false;
                             }
 
-                            if (auto * library = dynamic_cast<LibraryWindow * >(component.get()))
+                            if (LibraryWindow * library = dynamic_cast<LibraryWindow * >(component.get()))
                             {
                                 library->isFocused = false;
                             }
 
-                            if (auto * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
+                            if (EqualizerWindow * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
                             {
                                 equalizer->isFocused = true;
                             }
@@ -124,7 +124,7 @@ void TuiManager::display()
                     {
                         for (std::unique_ptr<TuiComponent> &component : components)
                         {
-                            if (auto * library = dynamic_cast<LibraryWindow * >(component.get()))
+                            if (LibraryWindow * library = dynamic_cast<LibraryWindow * >(component.get()))
                             {
                                 if (library->isFocused)
                                 {
@@ -138,14 +138,14 @@ void TuiManager::display()
                                             library->increaseIndex();
                                         }
                                         else
-                                            if (ch == 'e')
+                                            if (ch == 'e' or ch == KEY_ENTER or ch == '\n')
                                             {
                                                 library->selectAudio();
                                             }
                                 }
                             }
 
-                            if (auto * player = dynamic_cast<PlayerWindow * >(component.get()))
+                            if (PlayerWindow * player = dynamic_cast<PlayerWindow * >(component.get()))
                             {
                                 if (player->isFocused)
                                 {
@@ -159,17 +159,17 @@ void TuiManager::display()
                                             player->increaseIndex();
                                         }
                                         else
-                                            if (ch == 'd')
+                                            if (ch == 'd' or ch == KEY_RIGHT)
                                             {
                                                 player->changeVolume(false);
                                             }
                                             else
-                                                if (ch == 'a')
+                                                if (ch == 'a' or ch == KEY_LEFT)
                                                 {
                                                     player->changeVolume(true);
                                                 }
                                                 else
-                                                    if (ch == 'e')
+                                                    if (ch == 'e' or ch == KEY_ENTER or ch == '\n')
                                                     {
                                                         if (player->getIndex() == 1)
                                                         {
@@ -181,6 +181,32 @@ void TuiManager::display()
                                                                 player->togglePause();
                                                             }
                                                     }
+                                }
+                            }
+
+                            if (EqualizerWindow * equalizer = dynamic_cast<EqualizerWindow * >(component.get()))
+                            {
+                                if (equalizer->isFocused)
+                                {
+                                    if (ch == 'd' or ch == KEY_RIGHT)
+                                    {
+                                        equalizer->increaseIndex();
+                                    }
+                                    else
+                                        if (ch == 'a' or ch == KEY_LEFT)
+                                        {
+                                            equalizer->decreaseIndex();
+                                        }
+                                        else
+                                            if (ch == 'w' or ch == KEY_UP)
+                                            {
+                                                equalizer->increaseValue();
+                                            }
+                                            else
+                                                if (ch == 's' or ch == KEY_DOWN)
+                                                {
+                                                    equalizer->decreaseValue();
+                                                }
                                 }
                             }
                         }
