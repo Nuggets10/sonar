@@ -2,11 +2,13 @@
 #include <ncurses.h>
 #include <string>
 #include <vector>
+#include "core/player.hpp"
 
 EqualizerWindow::EqualizerWindow(WINDOW* window) : isFocused(false), win(window), index(0)
 {
     equalizerValues = {0, 0, 0, 0, 0};
     equalizerFrequencies = {"60Hz", "230Hz", "910Hz", "3.6kHz", "14.0kHz"};
+    setEqualizerValues(equalizerValues.data());
 
     int height, width;
     getmaxyx(win, height, width);
@@ -23,7 +25,7 @@ EqualizerWindow::EqualizerWindow(WINDOW* window) : isFocused(false), win(window)
 
     for (std::basic_string<char> const& s : equalizerFrequencies)
     {
-        mvwprintw(win, height - 3, x, "%s", s.c_str());
+        mvwprintw(win, height - 3, x - s.size() / 2, "%s", s.c_str());
         mvwprintw(win, height - 5, x, "_");
         mvwprintw(win, 3, x, "_");
         x += s.length() + spacing;
@@ -67,12 +69,15 @@ void EqualizerWindow::updateWindow()
 
     for (int i = 0; i < 5; i++)
     {
-        if (i == index)
+        // Keep the space at the end of the string so that old strings that are longer than the current one do not overlap
+        mvwprintw(win, 2, x - 1, "%sdB ", std::to_string(equalizerValues[i]).c_str());
+
+        if (i == index && isFocused)
         {
             wattron(win, COLOR_PAIR(4) | A_BOLD);
         }
 
-        mvwprintw(win, height - 3, x, "%s",
+        mvwprintw(win, height - 3, x - equalizerFrequencies[i].size() / 2, "%s",
                   equalizerFrequencies[i].c_str());
 
         if (i == index)
@@ -131,6 +136,7 @@ void EqualizerWindow::increaseValue()
     if (equalizerValues[index] < 15)
     {
         equalizerValues[index]++;
+        setEqualizerValues(equalizerValues.data());
     }
 }
 
@@ -139,5 +145,6 @@ void EqualizerWindow::decreaseValue()
     if (equalizerValues[index] > -15)
     {
         equalizerValues[index]--;
+        setEqualizerValues(equalizerValues.data());
     }
 }

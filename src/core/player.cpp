@@ -1,10 +1,10 @@
+#include <algorithm>
 #include <iostream>
 #include <string>
 
 #define MINIAUDIO_IMPLEMENTATION
-#include <algorithm>
-
 #include "libs/miniaudio/miniaudio.h"
+#include "core/equalizer.hpp"
 #include "tui/playerWindow.hpp"
 
 static ma_engine maEngine;
@@ -36,6 +36,17 @@ bool initPlayer(PlayerWindow& playerWindowRef)
     }
 
     engineInitialized = true;
+
+    const ma_result eqResult = initEqualizer(&maEngine);
+
+    if (eqResult != MA_SUCCESS)
+    {
+        std::cerr << "Equalizer initialization failed: " << eqResult << '\n';
+        ma_engine_uninit(&maEngine);
+        engineInitialized = false;
+        return false;
+    }
+
     return true;
 }
 
@@ -58,6 +69,7 @@ void uninitPlayer()
 
     if (engineInitialized)
     {
+        uninitEqualizer();
         ma_engine_uninit(&maEngine);
         engineInitialized = false;
     }
@@ -81,13 +93,22 @@ bool loadAudio(const std::string& filePath)
     if (result != MA_SUCCESS)
     {
         playerWindow->updateAudioName(false, "");
-        std::cerr << result << "\n";
+        std::cerr << "Audio loading failed: " << result << '\n';
         return false;
     }
-    else
+
+    // Route the sound through the five-band equalizer before it reaches the engine endpoint.
+    const ma_result attachResult = attachSoundToEqualizer(&maSound);
+
+    if (attachResult != MA_SUCCESS)
     {
-        playerWindow->updateAudioName(true, filePath);
+        ma_sound_uninit(&maSound);
+        playerWindow->updateAudioName(false, "");
+        std::cerr << "Failed to connect audio to the equalizer: " << attachResult << '\n';
+        return false;
     }
+
+    playerWindow->updateAudioName(true, filePath);
 
     audioInitialized = true;
     isPaused = false;
@@ -177,4 +198,9 @@ void restartAudio()
         ma_sound_seek_to_pcm_frame(&maSound, 0);
         ma_sound_start(&maSound);
     }
+}
+
+void setEqualizerValues(const int values[5])
+{
+    setEqualizerGains(values);
 }

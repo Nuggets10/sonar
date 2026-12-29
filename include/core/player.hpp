@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 
 #include "tui/playerWindow.hpp"
 
@@ -14,3 +13,4 @@ int getAutoPlayMode();
 void setAutoPlayMode(int mode);
 bool getPauseState();
 void restartAudio();
+void setEqualizerValues(const int values[5]);
