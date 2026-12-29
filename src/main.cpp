@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
         {
             std::string_view arg{argv[i]};
 
-            if (arg == "--v" or arg == "--version")
+            if (arg == "-v")
             {
                 v_flag = true;
             }
